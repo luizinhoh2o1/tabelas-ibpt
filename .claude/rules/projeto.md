@@ -149,7 +149,7 @@ Página única, sem build step. HTML, CSS e JS no mesmo arquivo, propositalmente
 
 ## Tabelas
 
-- 107 tabelas de 2013 a 2026, todas as versões publicadas pelo IBPT ou recuperáveis do mirror do ACBr
+- 108 tabelas de 2013 a 2026, todas as versões publicadas pelo IBPT ou recuperáveis do mirror do ACBr
 - Fontes dos ZIPs: portal De Olho no Imposto (IBPT) e SVN do Projeto ACBr (SourceForge / espelho GitHub `frones/ACBr`)
 - 2015 e 2016 vieram do histórico de commits de `frones/ACBr` em `Exemplos/ACBrTCP/ACBrIBPTax/tabela` (o mirror git-svn começa em 2015-03-23)
 - 2014 veio do SVN do SourceForge, onde o `trunk` antigo foi apagado mas segue legível por revisão: `https://svn.code.sf.net/p/acbr/code/!svn/bc/<rev>/trunk/Exemplos/ACBrIBPTax/tabela/`. 14.2.a da r7800, 14.2.b da r7950. Não há outra tabela nesse SVN antes de 2015
@@ -158,5 +158,6 @@ Página única, sem build step. HTML, CSS e JS no mesmo arquivo, propositalmente
 - **Tabela nacional vai só para `BR`**, nunca replicada nas 27 UFs. A réplica é o tratamento do CSV consolidado sem UF no nome (26.1.E), que tem estadual de verdade. Em 2013 ela faria SP parecer ter ICMS zero
 - A versão nacional é reconhecida pelo nome do ZIP (`TabelaIBPTax_0.0.N.zip`), não pelo conteúdo, para o build incremental montar `versoesNacionais` sem reabrir ZIP de ano reaproveitado
 - Na página, `ajustarFiltrosNacionais()` trava a UF em "Nacional" quando o ano ou a versão escolhida só tem tabela nacional, e trava a Descrição na 0.0.1 (`SEM_DESCRICAO`). Sair de 2013 devolve a UF livre e remove a opção "Nacional"
+- **Republicação com o mesmo código e outra vigência entra com um dígito depois da letra**, nunca substitui a anterior: as duas 26.2.D (17/11 a 20/12/2026 e 17/11 a 31/12/2026) viraram `26.2.D` e `26.2.D2`. O regex do nome do ZIP aceita `[A-Z]\d?`, e no painel a de código maior vence nos dias em comum
 - Para adicionar: colocar o ZIP em `repositorio-ibpt/` como `TabelaIBPTax_{versão}.zip` e rodar o build
 - 7 ZIPs (17.2.B, 18.2.A, 18.2.B, 21.1.A, 21.1.I, 22.1.B, 23.2.A) vinham com os CSVs dentro de pasta e foram achatados em 2026-09-05

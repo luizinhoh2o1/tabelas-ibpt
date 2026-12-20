@@ -15,7 +15,7 @@
 
 As Tabelas IBPTax, publicadas pelo Instituto Brasileiro de Planejamento e Tributação, trazem a carga tributária aproximada de produtos e serviços exigida pela Lei da Transparência Fiscal (Lei 12.741/2012). O IBPT distribui essas tabelas como arquivos ZIP semestrais, um CSV por estado, e não oferece um histórico consolidado.
 
-Este repositório arquiva esses ZIPs desde 2013 e os converte em endpoints JSON estáticos, servidos pelo GitHub Pages. São 107 tabelas, 33,9 milhões de registros e todas as 27 UFs.
+Este repositório arquiva esses ZIPs desde 2013 e os converte em endpoints JSON estáticos, servidos pelo GitHub Pages. São 108 tabelas, 34,3 milhões de registros e todas as 27 UFs.
 
 > **Atenção:** os dados aqui não são atualizados em tempo real. As tabelas são as oficiais publicadas pelo IBPT, mas a atualização deste repositório é manual. Confira a vigência antes de usar em produção.
 
@@ -159,7 +159,7 @@ As alíquotas usam ponto como separador decimal. O CSV consolidado usa ponto e v
 
 O build lê os ZIPs em `repositorio-ibpt/`, extrai os CSVs, converte cada combinação de ano, versão, tipo e UF em um JSON comprimido, e monta os índices. O GitHub Actions roda isso a cada push na branch principal e publica `docs/` no Pages.
 
-Os CSVs originais somam 4,8 GB. Depois do gzip nível 9, a API publicada ocupa 1,1 GB em 8.885 arquivos, uma redução de 76%. Os CSVs do IBPT vêm em latin1 e são lidos por streaming, linha a linha, para o build não carregar tudo na memória.
+Os CSVs originais somam 4,8 GB. Depois do gzip nível 9, a API publicada ocupa 1,1 GB em 8.970 arquivos, uma redução de 76%. Os CSVs do IBPT vêm em latin1 e são lidos por streaming, linha a linha, para o build não carregar tudo na memória.
 
 A página de consulta roda inteiramente no navegador. Ela carrega o `meta.json` para montar os filtros e depois busca só os arquivos que a combinação escolhida exige, em lotes de 8 requisições paralelas. Quanto mais específico o filtro, menos dados trafegam: ano, versão, tipo e UF definidos baixam um único arquivo de 211 KB.
 
@@ -182,10 +182,10 @@ Consultas amplas seguem outro caminho. Acima de 50 arquivos, a página passa a u
 | 2023 | 23.1.A–G, 23.2.A–F | 13 |
 | 2024 | 24.1.A–F, 24.2.A–F | 12 |
 | 2025 | 25.1.A–F, 25.2.A–H | 14 |
-| 2026 | 26.1.C, 26.1.E, 26.1.F, 26.1.G, 26.1.H, 26.1.K, 26.1.L, 26.2.A, 26.2.B, 26.2.C, 26.2.D | 11 |
-| **Total** | | **107** |
+| 2026 | 26.1.C, 26.1.E, 26.1.F, 26.1.G, 26.1.H, 26.1.K, 26.1.L, 26.2.A, 26.2.B, 26.2.C, 26.2.D, 26.2.D2 | 12 |
+| **Total** | | **108** |
 
-As tabelas de 2013 a 2016 foram recuperadas do histórico do Projeto ACBr, já que o portal do IBPT não disponibiliza versões antigas. A 14.2.A é a primeira publicada por estado; as duas de 2013 são nacionais e numeradas no esquema antigo do IBPT (0.0.N), sem ano nem semestre. Em 2014 não há LC116. UFs cobertas: AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO.
+As tabelas de 2013 a 2016 foram recuperadas do histórico do Projeto ACBr, já que o portal do IBPT não disponibiliza versões antigas. A 14.2.A é a primeira publicada por estado; as duas de 2013 são nacionais e numeradas no esquema antigo do IBPT (0.0.N), sem ano nem semestre. Em 2014 não há LC116. A 26.2.D2 é uma republicação da 26.2.D com o mesmo código no CSV e vigência estendida até 31/12/2026; a original, vigente até 20/12/2026, continua publicada. UFs cobertas: AC, AL, AM, AP, BA, CE, DF, ES, GO, MA, MG, MS, MT, PA, PB, PE, PI, PR, RJ, RN, RO, RR, RS, SC, SE, SP, TO.
 
 ## Rodando localmente
 
