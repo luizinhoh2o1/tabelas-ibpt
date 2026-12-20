@@ -66,7 +66,10 @@ function analisarNomeArquivoZip(nomeArquivo: string): Versao | null {
     };
   }
 
-  const resultado = nomeArquivo.match(/TabelaIBPTax_(\d{2})\.(\d)\.([A-Z])\.zip/);
+  // A revisao aceita um digito depois da letra para republicacao com o mesmo
+  // codigo e outra vigencia: o IBPT soltou duas 26.2.D, ate 20/12/2026 e ate
+  // 31/12/2026, e a segunda entra como 26.2.D2 para as duas coexistirem.
+  const resultado = nomeArquivo.match(/TabelaIBPTax_(\d{2})\.(\d)\.([A-Z]\d?)\.zip/);
   if (!resultado) return null;
   return {
     ano: 2000 + parseInt(resultado[1]),
